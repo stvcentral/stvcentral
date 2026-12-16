@@ -8,4 +8,4 @@ if(existsSync('.env'))throw Error('.env already exists; edit it directly to pres
 const owner=randomBytes(32).toString('hex');
 const kingdomAgent=randomBytes(32).toString('hex');
 writeFileSync('.env',`APP_ORIGIN=${url.origin}\nSITE_DOMAIN=${url.hostname}\nOWNER_KEY=${owner}\nKINGDOM_AI_INGEST_KEY=${kingdomAgent}\nTRUST_PROXY=0\nCUSTOMER_DB_PATH=/app/runtime/customers.sqlite\nMUSIC_DIR=/app/private/music\n`,{mode:0o600});
-console.log('Created .env. Store it privately. Your owner key is inside; use it at /owner.');
+console.log('Created .env with separate owner and Kingdom AI intake secrets. Store it privately. Use the owner key only in owner consoles; provide the AI intake key only to trusted server-side agents.');
