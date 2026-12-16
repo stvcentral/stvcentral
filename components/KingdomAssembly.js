@@ -37,9 +37,9 @@ export default function KingdomAssembly(){
   <h1>The Constitutional Assembly.</h1>
   <p className="lead">A shared register for proposals, reasons, evidence and decisions. The Assembly helps the Kingdom evolve without silently rewriting its foundations.</p>
   <div className="assembly-notice"><strong>Current constitutional reference</strong><span>Version {data?.currentVersion?.version||'0.2'} · Candidate · Not ratified</span><p>Submitting or reviewing a proposal does not amend the Constitution. There is no public ballot or automatic ratification in this first version.</p><Link href="/kingdom/constitution" className="text-link">Read the constitutional framework</Link></div>
-  {error&&<p className="status-message error-message" role="alert">{error}{/kingdom|sign in|membership/i.test(error)?' ':''}{/sign in/i.test(error)&&<Link href="/account" className="text-link">Sign in</Link>}</p>}
+  {error&&<p className="status-message error-message" role="alert">{error} {/sign in/i.test(error)&&<Link href="/account" className="text-link">Sign in</Link>}</p>}
   {notice&&<p className="status-message">{notice}</p>}
-  {!data?<section className="customer-panel"><p>Assembly access requires an active Kingdom membership and a signed-in account.</p><Link href="/account" className="button secondary">Open account</Link></section>:<>
+  {!data?<section className="customer-panel"><p>Assembly access requires an active Kingdom membership and a signed-in account.</p><Link href={/Active Kingdom membership/i.test(error)?'/kingdom':'/account'} className="button secondary">{/Active Kingdom membership/i.test(error)?'Request Kingdom membership':'Open account'}</Link></section>:<>
    <div className="assembly-layout">
     <section className="customer-panel assembly-form-panel">
      <p className="eyebrow">CONTRIBUTE</p><h2>Submit a proposal</h2>
