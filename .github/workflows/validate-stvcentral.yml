@@ -1,0 +1,48 @@
+name: Validate STV Central
+
+on:
+  push:
+    branches: [feature/kingdom-gateway-assembly-v0.1]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.14.0
+          cache: npm
+      - name: Pin stable npm CLI
+        run: npm install --global npm@10.9.4
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund --loglevel verbose
+      - name: Show npm diagnostics if validation fails
+        if: failure()
+        run: |
+          latest=$(ls -t ~/.npm/_logs/*debug-0.log 2>/dev/null | head -n 1)
+          if [ -n "$latest" ]; then tail -n 160 "$latest"; fi
+      - name: Run automated tests
+        run: npm test
+        env:
+          APP_ORIGIN: https://stvcentral.com
+          OWNER_KEY: ci-only-owner-key-not-for-production-00000000000000000000000000000000
+          KINGDOM_AI_INGEST_KEY: ci-only-agent-key-not-for-production-00000000000000000000000000000000
+          CUSTOMER_DB_PATH: /tmp/stvcentral-ci/customers.sqlite
+      - name: Build production application
+        run: npm run build
+        env:
+          APP_ORIGIN: https://stvcentral.com
+          OWNER_KEY: ci-only-owner-key-not-for-production-00000000000000000000000000000000
+          KINGDOM_AI_INGEST_KEY: ci-only-agent-key-not-for-production-00000000000000000000000000000000
+          CUSTOMER_DB_PATH: /tmp/stvcentral-ci/customers.sqlite
+          NEXT_TELEMETRY_DISABLED: 1
