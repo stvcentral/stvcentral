@@ -45,7 +45,7 @@ No email provider is needed. Customers must save their usernames and recovery co
 - The owner reviews proposals at `/owner/kingdom-assembly`. To mark a proposal `ADOPTÉ`, first create and verify a newer complete candidate Constitution document, then register its version and document reference. Adoption means inclusion in that candidate version; it does not mean ratification.
 - There is no public ballot, voting engine, automatic ratification or AI self-approval in this release. The version registry currently supports non-ratified candidate versions only.
 - AI proposal intake is available at `POST /api/kingdom/assembly/agent-proposals` with the separate `x-kingdom-agent-key` header and `KINGDOM_AI_INGEST_KEY` secret. This key is scoped to proposal submission; never place it in browser code or share the owner key with an AI agent. The setup helper generates it in the private `.env` file.
-- The AI endpoint accepts the same proposal fields as the member form plus `agentName`. It does not permit an AI to review, adopt, reject, register a Constitution version or ratify the Constitution.
+- The AI endpoint accepts the same proposal fields as the member form plus `agentName` and a required `mandateReference` identifying the authorized mission or delegation. It does not permit an AI to review, adopt, reject, register a Constitution version or ratify the Constitution.
 
 ## Prepare products
 
