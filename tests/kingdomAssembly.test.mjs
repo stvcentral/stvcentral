@@ -14,10 +14,6 @@ test('Assembly records member and AI proposals without ratifying the Constitutio
   const applicant=(await customers.register('assembly_member','assembly-member-password-123')).user;
   assert.throws(()=>assembly.listMemberAssembly(applicant),/Active Kingdom membership/);
 
-  const pack=customers.createClaims({
-    kind:'deck',label:'Verified album',count:1,kingdomEligible:true
-  })[0];
-  customers.redeem(applicant,pack.code);
   const application=membership.submitMembershipRequest(applicant,'I want to help build and contribute to the Kingdom community.');
   membership.reviewMembershipRequest({requestId:application.id,decision:'approve',note:'Approved for Assembly pilot.'});
 
