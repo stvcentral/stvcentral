@@ -18,6 +18,7 @@ export async function POST(request) {
   try {
     const data = await body(request);
     requireOwner(request);
+    if (!data || typeof data !== 'object' || Array.isArray(data)) throw new CustomerError('Invalid request body.');
     if (data.action === 'register_version') {
       return json({ version: registerCandidateConstitutionVersion(data) }, 201);
     }
