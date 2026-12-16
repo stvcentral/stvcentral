@@ -81,7 +81,8 @@ test('Assembly records member and AI proposals without ratifying the Constitutio
       proposedText:'AI reports must label sourced facts, interpretations, assumptions and unverified claims separately.',
       justification:'This makes review more reliable and supports the Constitution integrity principle.',
       verificationPlan:'Audit a sample of AI reports for the four required evidence labels.',
-      independentReview:'non_effectuee'
+      independentReview:'non_effectuee',
+      mandateReference:'KOSV-MANDATE-2026-001 — delegated governance review'
     }
   });
   assert.equal(aiProposal.submitterType,'ai');
