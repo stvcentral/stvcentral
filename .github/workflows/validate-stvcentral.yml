@@ -1,6 +1,8 @@
 name: Validate STV Central
 
 on:
+  push:
+    branches: [feature/kingdom-gateway-assembly-v0.1]
   pull_request:
     branches: [main]
   workflow_dispatch:
