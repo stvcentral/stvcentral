@@ -40,3 +40,15 @@
 .assembly-review-actions .button{width:fit-content}
 @media(max-width:1000px){.assembly-layout{grid-template-columns:1fr}.assembly-form-panel{position:static;max-height:none}.assembly-register{min-width:0}}
 @media(max-width:600px){.kingdom-assembly{width:calc(100% - 1.25rem);padding-top:30px}.assembly-notice{padding:17px}.assembly-owner-login{grid-template-columns:1fr}.assembly-owner-login .button{width:100%}.assembly-register-heading{align-items:flex-start;flex-direction:column}.assembly-proposal{padding:18px}.assembly-version-row{grid-template-columns:auto 1fr}.assembly-version-row>span:last-of-type{grid-column:1/-1}.assembly-review-actions .actions{display:grid}.assembly-review-actions .button{width:100%}}
+
+.constitution-guide{max-width:900px}
+.constitution-guide h2{font:30px Georgia,serif;margin:38px 0 14px}
+.constitution-guide>p,.constitution-guide>ol{color:var(--muted)}
+.constitution-preamble{margin:36px 0;padding:22px 26px;border-left:3px solid var(--gold);font:clamp(23px,3vw,34px) Georgia,serif;color:var(--gold);background:rgba(230,185,103,.045)}
+.constitution-title-list{display:grid;gap:14px}
+.constitution-title-list h3{font:24px Georgia,serif;margin:5px 0 14px}
+.constitution-title-list ol{padding-left:22px;color:var(--muted)}
+.constitution-title-list li{padding:5px 0}
+.constitution-guide>ol{padding-left:24px}
+.constitution-guide>ol li{padding:7px 0}
+.constitution-guide>.button{display:inline-block;margin-top:20px}
